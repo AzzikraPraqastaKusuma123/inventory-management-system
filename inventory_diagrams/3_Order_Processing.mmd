@@ -1,0 +1,22 @@
+graph TD
+    start((Start)) --> open[Open Orders Page]
+    open --> new[Click 'New Order']
+    new --> input[Select Customer, Item, Qty]
+    input --> submit[Submit Order]
+    submit --> check{Item Type?}
+
+    %% Laptop Logic
+    check -- Laptop --> setSold[Update Laptop Status to 'Sold']
+    
+    %% Accessory Logic
+    check -- Accessory --> checkStock{Stock Sufficient?}
+    checkStock -- No --> error[Show Error 'Out of Stock']
+    error --> input
+    checkStock -- Yes --> reduce[Decrease Accessory Stock]
+    
+    setSold --> create[Create Order Record]
+    reduce --> create
+    create --> date[Generate Date & Order ID]
+    date --> save[Save to Orders State]
+    save --> toast[Show 'Order Created' Toast]
+    toast --> endnode((End))

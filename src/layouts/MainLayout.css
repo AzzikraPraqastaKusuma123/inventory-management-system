@@ -1,0 +1,230 @@
+/* ========================================
+   MAIN LAYOUT - GLASSMORPHISM DESIGN
+   ======================================== */
+
+.layout-container {
+    display: flex;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #F8FAFC 0%, #EEF2FF 100%);
+    position: relative;
+}
+
+/* Subtle Background Pattern */
+.layout-container::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.main-content {
+    margin-left: 280px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+}
+
+/* ========================================
+   GLASSMORPHISM HEADER
+   ======================================== */
+.top-header {
+    height: 80px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.page-title {
+    font-size: 1.625rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #1E293B 0%, #475569 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* ========================================
+   HEADER SEARCH BAR
+   ======================================== */
+.header-search {
+    position: relative;
+    width: 360px;
+}
+
+.header-search input {
+    width: 100%;
+    padding: 11px 18px 11px 48px;
+    border-radius: 12px;
+    border: 1.5px solid var(--gray-200);
+    background: white;
+    transition: all var(--transition-base);
+    font-size: 0.875rem;
+    font-weight: 500;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.header-search input:hover {
+    border-color: var(--gray-300);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+.header-search input:focus {
+    border-color: var(--primary-500);
+    box-shadow: 0 0 0 4px var(--primary-50),
+        0 2px 8px rgba(99, 102, 241, 0.1);
+}
+
+.header-search input::placeholder {
+    color: var(--gray-400);
+    font-weight: 400;
+}
+
+.search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray-400);
+    pointer-events: none;
+}
+
+/* ========================================
+   HEADER ICON BUTTONS
+   ======================================== */
+.icon-btn {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    color: var(--gray-600);
+    transition: all var(--transition-base);
+    cursor: pointer;
+    background: transparent;
+}
+
+.icon-btn:hover {
+    background: var(--gray-100);
+    color: var(--gray-900);
+    transform: translateY(-1px);
+}
+
+.icon-btn:active {
+    transform: translateY(0);
+}
+
+.badge-dot {
+    position: absolute;
+    top: 11px;
+    right: 11px;
+    width: 8px;
+    height: 8px;
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 2px 4px rgba(239, 68, 68, 0.4);
+}
+
+/* ========================================
+   PAGE CONTENT AREA
+   ======================================== */
+.page-content {
+    padding: 36px 40px 48px;
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Custom Scrollbar for Page Content */
+.page-content::-webkit-scrollbar {
+    width: 10px;
+}
+
+.page-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.page-content::-webkit-scrollbar-thumb {
+    background: var(--gray-300);
+    border-radius: 10px;
+    border: 2px solid var(--gray-50);
+}
+
+.page-content::-webkit-scrollbar-thumb:hover {
+    background: var(--gray-400);
+}
+
+/* ========================================
+   RESPONSIVE LAYOUT
+   ======================================== */
+@media (max-width: 1024px) {
+    .main-content {
+        margin-left: 0;
+    }
+
+    .top-header {
+        padding: 0 24px;
+    }
+
+    .page-content {
+        padding: 24px;
+    }
+
+    .header-search {
+        width: 280px;
+    }
+}
+
+@media (max-width: 768px) {
+    .top-header {
+        height: 64px;
+        padding: 0 16px;
+    }
+
+    .page-title {
+        font-size: 1.25rem;
+    }
+
+    .header-search {
+        display: none;
+    }
+
+    .page-content {
+        padding: 20px 16px;
+    }
+
+    .header-actions {
+        gap: 12px;
+    }
+
+    .icon-btn {
+        width: 40px;
+        height: 40px;
+    }
+}

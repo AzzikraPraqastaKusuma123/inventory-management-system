@@ -1,0 +1,10 @@
+graph TD
+    start((Start)) --> input[User enters Username & Password]
+    input --> click[Click Login Button]
+    click --> valid{Validate Credentials}
+    valid -- Invalid --> error[Show Error Message]
+    error --> input
+    valid -- Valid --> set[Set User State 'Admin Staff']
+    set --> toast[Show 'Selamat datang' Toast]
+    toast --> nav[Navigate to Dashboard]
+    nav --> endnode((End))

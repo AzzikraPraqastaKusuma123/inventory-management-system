@@ -1,0 +1,27 @@
+graph TD
+    start((Start)) --> view[View Inventory Page]
+    view --> action{User Action}
+    
+    %% Add Item Flow
+    action -- Click Add Item --> form[Fill Item Details]
+    form --> submit[Submit Form]
+    submit --> type{Item Type?}
+    type -- Laptop --> addLap[Add to Laptop State List]
+    type -- Accessory --> addAcc[Add to Accessory State List]
+    addLap --> toast1[Show Success Toast]
+    addAcc --> toast1
+    toast1 --> view
+
+    %% Update Item Flow
+    action -- Edit Item --> editForm[Modify Details]
+    editForm --> save[Save Changes]
+    save --> updateState[Update Item in State List]
+    updateState --> toast2[Show 'Updated' Toast]
+    toast2 --> view
+
+    %% Delete Item Flow
+    action -- Delete Item --> confirm{Confirm Delete?}
+    confirm -- No --> view
+    confirm -- Yes --> delState[Remove Item from State List]
+    delState --> toast3[Show 'Deleted' Toast]
+    toast3 --> view

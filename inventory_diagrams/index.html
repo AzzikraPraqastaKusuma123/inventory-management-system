@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity Diagrams - Inventory System</title>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+    </script>
+    <style>
+        body { font-family: sans-serif; padding: 2rem; background: #f4f4f9; }
+        .diagram-container { background: white; padding: 2rem; margin-bottom: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h2 { border-bottom: 2px solid #eee; padding-bottom: 0.5rem; color: #333; }
+        .mermaid { display: flex; justify-content: center; }
+    </style>
+</head>
+<body>
+    <h1>Project Activity Diagrams</h1>
+    <p>Generated for: <code>inventory-management-system</code></p>
+
+    <div class="diagram-container">
+        <h2>1. Authentication (Login)</h2>
+        <div class="mermaid">
+graph TD
+    start((Start)) --> input[User enters Username & Password]
+    input --> click[Click Login Button]
+    click --> valid{Validate Credentials}
+    valid -- Invalid --> error[Show Error Message]
+    error --> input
+    valid -- Valid --> set[Set User State 'Admin Staff']
+    set --> toast[Show 'Selamat datang' Toast]
+    toast --> nav[Navigate to Dashboard]
+    nav --> endnode((End))
+        </div>
+    </div>
+
+    <div class="diagram-container">
+        <h2>2. Inventory Management (CRUD)</h2>
+        <div class="mermaid">
+graph TD
+    start((Start)) --> view[View Inventory Page]
+    view --> action{User Action}
+    
+    %% Add Item Flow
+    action -- Click Add Item --> form[Fill Item Details]
+    form --> submit[Submit Form]
+    submit --> type{Item Type?}
+    type -- Laptop --> addLap[Add to Laptop State List]
+    type -- Accessory --> addAcc[Add to Accessory State List]
+    addLap --> toast1[Show Success Toast]
+    addAcc --> toast1
+    toast1 --> view
+
+    %% Update Item Flow
+    action -- Edit Item --> editForm[Modify Details]
+    editForm --> save[Save Changes]
+    save --> updateState[Update Item in State List]
+    updateState --> toast2[Show 'Updated' Toast]
+    toast2 --> view
+
+    %% Delete Item Flow
+    action -- Delete Item --> confirm{Confirm Delete?}
+    confirm -- No --> view
+    confirm -- Yes --> delState[Remove Item from State List]
+    delState --> toast3[Show 'Deleted' Toast]
+    toast3 --> view
+        </div>
+    </div>
+
+    <div class="diagram-container">
+        <h2>3. Order Processing & Stock Logic</h2>
+        <div class="mermaid">
+graph TD
+    start((Start)) --> open[Open Orders Page]
+    open --> new[Click 'New Order']
+    new --> input[Select Customer, Item, Qty]
+    input --> submit[Submit Order]
+    submit --> check{Item Type?}
+
+    %% Laptop Logic
+    check -- Laptop --> setSold[Update Laptop Status to 'Sold']
+    
+    %% Accessory Logic
+    check -- Accessory --> checkStock{Stock Sufficient?}
+    checkStock -- No --> error[Show Error 'Out of Stock']
+    error --> input
+    checkStock -- Yes --> reduce[Decrease Accessory Stock]
+    
+    setSold --> create[Create Order Record]
+    reduce --> create
+    create --> date[Generate Date & Order ID]
+    date --> save[Save to Orders State]
+    save --> toast[Show 'Order Created' Toast]
+    toast --> endnode((End))
+        </div>
+    </div>
+
+    <div class="diagram-container">
+        <h2>4. Dashboard Analytics</h2>
+        <div class="mermaid">
+graph TD
+    start((Start)) --> load[Load Dashboard]
+    load --> fetch[Fetch Data from Context]
+    fetch --> calc[Calculate Stats]
+    
+    subgraph Analytics
+    calc --> rev[Calculate Total Revenue]
+    calc --> ready[Count Ready Laptops]
+    calc --> sold[Count Sold Laptops]
+    calc --> low[Identify Low Stock Accessories]
+    end
+
+    low --> alert{Any Low Stock?}
+    alert -- Yes --> displayAlert[Display Low Stock Warning]
+    alert -- No --> charts[Render Revenue Chart]
+    
+    rev --> charts
+    ready --> cards[Update Stat Cards]
+    sold --> cards
+    
+    displayAlert --> user[User Views Dashboard]
+    charts --> user
+    cards --> user
+    user --> endnode((End))
+        </div>
+    </div>
+</body>
+</html>

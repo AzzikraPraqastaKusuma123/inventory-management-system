@@ -1,0 +1,24 @@
+graph TD
+    start((Start)) --> load[Load Dashboard]
+    load --> fetch[Fetch Data from Context]
+    fetch --> calc[Calculate Stats]
+    
+    subgraph Analytics
+    calc --> rev[Calculate Total Revenue]
+    calc --> ready[Count Ready Laptops]
+    calc --> sold[Count Sold Laptops]
+    calc --> low[Identify Low Stock Accessories]
+    end
+
+    low --> alert{Any Low Stock?}
+    alert -- Yes --> displayAlert[Display Low Stock Warning]
+    alert -- No --> charts[Render Revenue Chart]
+    
+    rev --> charts
+    ready --> cards[Update Stat Cards]
+    sold --> cards
+    
+    displayAlert --> user[User Views Dashboard]
+    charts --> user
+    cards --> user
+    user --> endnode((End))
